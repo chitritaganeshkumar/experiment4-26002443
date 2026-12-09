@@ -1,0 +1,15 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Student records · chitrita.g{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'students/styles.css' %}">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="{% url 'student_list' %}"><span class="brand-mark">C</span> chitrita.g</a><nav class="site-nav"><a class="active" href="{% url 'student_list' %}">Students</a><a href="{% url 'registration_list' %}">Course registrations</a></nav><span class="reference">Ref No. 26002443</span><a class="button button-primary" href="{% url 'student_create' %}">＋ Add student</a></header>
+  <main class="container">{% block content %}{% endblock %}</main>
+  <footer class="footer">Student records <span>Ex 03 · Django CRUD</span></footer>
+</body>
+</html>

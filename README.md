@@ -1,8 +1,10 @@
-# chitrita.g — Django ORM Exercise
+# chitrita.g — Django ORM and CRUD Exercises
 
 **Reference number:** 26002443
 
 A course registration web app built with Django and SQLite. It demonstrates a `CourseRegistration` ORM model, a primary key, six data fields, and ten sample records.
+
+This repository now also includes **Ex 03**, a student directory with Django-based Create, Read, Update, and Delete (CRUD) operations, following the workflow in the [Berlin449/CURD reference repository](https://github.com/berlin449/CURD).
 
 ## Reference repository
 
@@ -29,7 +31,7 @@ This follows the reference workflow: install Django, create/apply migrations, cr
 
 To start with an empty database, skip `python manage.py loaddata registrations`. The fixture uses stable example data and can be loaded into a fresh database after migrations.
 
-## Assignment checklist
+## Ex 02 assignment checklist
 
 - Meaningful table/model name: `CourseRegistration` (database table: `registrations_courseregistration`)
 - Primary key: Django-generated `id` (`BigAutoField`)
@@ -38,6 +40,54 @@ To start with an empty database, skip `python manage.py loaddata registrations`.
 - ORM operations: list/search, create, detail, update, and delete
 
 **GitHub repository:** [https://github.com/chitritaganeshkumar/experiment2-26002443](https://github.com/chitritaganeshkumar/experiment2-26002443)
+
+## Ex 03 — Student CRUD web application
+
+The student directory is available at <http://127.0.0.1:8000/students/>. It uses Django ORM and SQLite to add, view, edit, delete, and search student records.
+
+### Student model
+
+[`students/models.py`](students/models.py) defines a `Student` model with an automatic primary key and these fields: student ID, full name, email, department, year of study, and creation date. Student ID and email are unique.
+
+### CRUD routes
+
+| Operation | Page |
+| --- | --- |
+| Read and search | `/students/` |
+| Create | `/students/new/` |
+| Read one | `/students/<id>/` |
+| Update | `/students/<id>/edit/` |
+| Delete | `/students/<id>/delete/` |
+
+The model is registered in Django admin, and the sample data contains ten students. The names, emails, and IDs in the fixture are example data.
+
+### Run Ex 03
+
+After installing requirements, run:
+
+```bash
+python manage.py migrate
+python manage.py loaddata students
+python manage.py runserver
+```
+
+The root page continues to show the Ex 02 course registrations. Open `/students/` for Ex 03.
+
+### PROGRAM
+
+The student model and CRUD operations are in [`students/models.py`](students/models.py), [`students/forms.py`](students/forms.py), and [`students/views.py`](students/views.py). Django URL routing is in [`students/urls.py`](students/urls.py). The model uses a Django-generated primary key and includes six student fields.
+
+### OUTPUT
+
+The screenshots below show the student list and the add, edit, and delete-confirmation pages.
+
+![Student directory with sample records](outputs/students-list.jpg)
+
+![Add student form](outputs/students-add.jpg)
+
+![Edit student form](outputs/students-edit.jpg)
+
+![Delete student confirmation](outputs/students-delete.jpg)
 
 ## PROGRAM
 
@@ -88,4 +138,3 @@ After loading the fixture, the home page shows these ten course registrations:
 | 10 | Vihaan Sen | Data Structures | Spring 2027 | Enrolled |
 
 The registration list supports search; each result opens a detail page with edit and delete actions. A new registration can be added from the **Add registration** button.
-

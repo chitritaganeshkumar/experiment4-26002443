@@ -1,0 +1,11 @@
+{% extends 'students/base.html' %}
+{% block title %}Student records · chitrita.g{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">EX 03 · STUDENT DIRECTORY</p><h1>Student records</h1><p class="muted">Add, view, edit, and remove student details.</p></div><div class="hero-count"><strong>{{ students|length }}</strong><span>student{{ students|length|pluralize }} shown</span></div></section>
+<section class="panel"><div class="toolbar"><form method="get" class="search"><span>⌕</span><input type="search" name="q" placeholder="Search name, ID, email, or department" value="{{ query }}"><button class="button button-dark" type="submit">Search</button>{% if query %}<a class="clear-link" href="{% url 'student_list' %}">Clear</a>{% endif %}</form><span class="table-hint">{{ students|length }} result{{ students|length|pluralize }}</span></div>
+<div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>DEPARTMENT</th><th>YEAR</th><th>EMAIL</th><th></th></tr></thead><tbody>
+{% for student in students %}<tr><td><span class="student-id">{{ student.student_id }}</span><a class="student" href="{% url 'student_detail' student.pk %}">{{ student.full_name }}</a></td><td>{{ student.department }}</td><td><span class="year-pill">Year {{ student.year }}</span></td><td><a class="email" href="mailto:{{ student.email }}">{{ student.email }}</a></td><td><a class="row-link" href="{% url 'student_detail' student.pk %}">View →</a></td></tr>
+{% empty %}<tr><td colspan="5" class="empty">{% if query %}No students match “{{ query }}”.{% else %}No student records yet. Add one to get started.{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<p class="page-note">Tip: open a student record to edit details or remove the record.</p>
+{% endblock %}

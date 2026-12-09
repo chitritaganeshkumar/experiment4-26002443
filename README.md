@@ -6,6 +6,8 @@ A course registration web app built with Django and SQLite. It demonstrates a `C
 
 This repository now also includes **Ex 03**, a student directory with Django-based Create, Read, Update, and Delete (CRUD) operations, following the workflow in the [Berlin449/CURD reference repository](https://github.com/berlin449/CURD).
 
+It includes **Ex 04**, a responsive semester timetable page inspired by the slot-based examples in [Berlin449/time_table](https://github.com/berlin449/time_table), [dr-pvijayan/slot_timetable](https://github.com/dr-pvijayan/slot_timetable), and [selvasachein/slot](https://github.com/selvasachein/slot). The displayed schedule is sample content pending the official course timetable.
+
 ## Reference repository
 
 This project follows the Django ORM setup workflow described in [selvasachein/ORM](https://github.com/selvasachein/ORM): create the Django app and model, make and apply migrations, register the model in Django admin, then add records. That repository provides an exercise README rather than application source code. The model here uses the course-registration database required by this assignment.
@@ -40,6 +42,12 @@ To start with an empty database, skip `python manage.py loaddata registrations`.
 - ORM operations: list/search, create, detail, update, and delete
 
 **GitHub repository:** [https://github.com/chitritaganeshkumar/experiment3-26002443](https://github.com/chitritaganeshkumar/experiment3-26002443)
+
+## Ex 04 — Semester timetable website
+
+Open <http://127.0.0.1:8000/timetable/> to view the weekly semester schedule. The responsive page groups lecture and practical sessions by weekday and time, marks morning and lunch breaks, and includes a print-friendly layout. Its sample courses and rooms are in [`timetable/views.py`](timetable/views.py); replace them with the official schedule when available.
+
+The timetable page is implemented with a Django view and template in [`timetable/views.py`](timetable/views.py) and [`timetable/templates/timetable/semester_timetable.html`](timetable/templates/timetable/semester_timetable.html), with styling in [`timetable/static/timetable/timetable.css`](timetable/static/timetable/timetable.css).
 
 ## Ex 03 — Student CRUD web application
 

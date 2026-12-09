@@ -1,0 +1,65 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Semester timetable · chitrita.g</title>
+  <link rel="stylesheet" href="{% static 'timetable/timetable.css' %}">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/students/" aria-label="Chitrita home">
+        <span class="brand-mark">c.</span>
+        <span>chitrita<span class="brand-dot">.g</span></span>
+      </a>
+      <span class="reference">REF&nbsp; 26002443</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> STUDY PLANNER&nbsp; / &nbsp;SEMESTER IV</p>
+        <h1 id="page-title">Your week,<br><span>at a glance.</span></h1>
+        <p class="intro-copy">A clear view of lectures, practicals, and the time in between.</p>
+      </div>
+      <div class="semester-card">
+        <span class="semester-icon" aria-hidden="true">◷</span>
+        <div><span class="card-label">ACADEMIC TERM</span><strong>Semester IV</strong><small>Weekly schedule · 2026–27</small></div>
+      </div>
+    </section>
+
+    <section class="summary-row" aria-label="Timetable summary">
+      <div class="summary-item"><span class="summary-icon classes" aria-hidden="true">▦</span><div><strong>{{ course_count }}</strong><span>courses this term</span></div></div>
+      <span class="summary-divider" aria-hidden="true"></span>
+      <div class="summary-item"><span class="summary-icon days" aria-hidden="true">◷</span><div><strong>5</strong><span>class days a week</span></div></div>
+      <div class="summary-actions"><span class="legend"><i class="legend-dot lecture-dot"></i>Lecture <i class="legend-dot lab-dot"></i>Practical</span><button class="print-button" type="button" onclick="window.print()"><span aria-hidden="true">⤓</span> Print timetable</button></div>
+    </section>
+
+    <div class="sample-note"><span aria-hidden="true">✦</span><span><strong>Sample schedule</strong> — replace these example subjects and times with your official timetable.</span></div>
+
+    <section class="schedule-card" aria-label="Weekly class timetable">
+      <div class="table-scroll">
+        <table class="timetable">
+          <thead><tr><th class="time-heading">TIME</th>{% for day in days %}<th>{{ day|upper }}</th>{% endfor %}</tr></thead>
+          <tbody>
+            {% for slot in slots %}
+              {% if forloop.counter == 3 %}<tr class="break-row"><th><span>10:10 – 10:30</span></th><td colspan="5"><span class="break-content"><i></i> MORNING BREAK <i></i></span></td></tr>{% endif %}
+              {% if forloop.counter == 5 %}<tr class="break-row lunch-row"><th><span>12:10 – 13:10</span></th><td colspan="5"><span class="break-content"><i></i> LUNCH BREAK <i></i></span></td></tr>{% endif %}
+              <tr class="class-row">
+                <th class="time-cell"><span>{{ slot.time }}</span></th>
+                {% for session in slot.sessions %}
+                  <td>{% if session %}<article class="class-card {{ session.kind }}"><span class="course-code">{{ session.code }}</span><h2>{{ session.title }}</h2><span class="room"><span aria-hidden="true">⌖</span> {{ session.room }}</span></article>{% else %}<div class="free-card"><span class="free-mark">·</span><span>Independent<br>study</span></div>{% endif %}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <footer class="schedule-footer"><span><span class="footer-pulse"></span> WEEKLY VIEW</span><span>MONDAY — FRIDAY <b>·</b> 08:30 — 14:50</span></footer>
+    </section>
+    <footer class="page-footer"><span>MAKE SPACE FOR WHAT MATTERS.</span><span>CHITRITA.G <b>·</b> 26002443</span></footer>
+  </main>
+</body>
+</html>

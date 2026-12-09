@@ -1,0 +1,15 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}chitrita.g{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'registrations/styles.css' %}">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="{% url 'registration_list' %}"><span class="brand-mark">C</span> chitrita.g</a><span class="reference">Ref No. 26002443</span><a class="button button-light" href="{% url 'registration_create' %}">＋ Add registration</a></header>
+  <main class="container">{% block content %}{% endblock %}</main>
+  <footer class="footer">chitrita.g <span>Ref No. 26002443 · Course registration, made clear.</span></footer>
+</body>
+</html>

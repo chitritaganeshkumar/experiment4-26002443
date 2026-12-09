@@ -1,0 +1,10 @@
+{% extends 'registrations/base.html' %}
+{% block title %}Course registrations · chitrita.g{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">ACADEMIC RECORDS</p><h1>Course registrations</h1><p class="muted">Keep track of every learner and class in one place.</p></div><div class="hero-count"><strong>{{ registrations|length }}</strong><span>matching records</span></div></section>
+<section class="panel"><div class="toolbar"><form method="get" class="search"><span>⌕</span><input type="search" name="q" placeholder="Search students or courses" value="{{ query }}"><button class="button button-dark" type="submit">Search</button></form><span class="table-hint">{{ registrations|length }} result{{ registrations|length|pluralize }}</span></div>
+<div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>COURSE</th><th>SEMESTER</th><th>REGISTERED</th><th>STATUS</th><th></th></tr></thead><tbody>
+{% for item in registrations %}<tr><td><a class="student" href="{% url 'registration_detail' item.pk %}">{{ item.student_name }}</a><span class="subtext">{{ item.student_email }}</span></td><td>{{ item.course_name }}</td><td>{{ item.semester }}</td><td>{{ item.registration_date|date:'M j, Y' }}</td><td><span class="badge badge-{{ item.status|lower }}"><i></i>{{ item.status }}</span></td><td><a class="row-link" href="{% url 'registration_detail' item.pk %}">View →</a></td></tr>
+{% empty %}<tr><td colspan="6" class="empty">No registrations found. Add one to get started.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

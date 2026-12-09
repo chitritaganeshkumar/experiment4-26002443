@@ -1,6 +1,7 @@
-from django.urls import include, path
+from django.urls import path
+
+from timetable.views import semester_timetable
 
 urlpatterns = [
-    path("timetable/", include("timetable.urls")),
-    path("", include("timetable.urls")),
+    path("", semester_timetable, name="semester_timetable"),
 ]

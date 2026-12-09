@@ -39,7 +39,7 @@ To start with an empty database, skip `python manage.py loaddata registrations`.
 - Sample data: ten records in `registrations/fixtures/registrations.json`
 - ORM operations: list/search, create, detail, update, and delete
 
-**GitHub repository:** [https://github.com/chitritaganeshkumar/experiment2-26002443](https://github.com/chitritaganeshkumar/experiment2-26002443)
+**GitHub repository:** [https://github.com/chitritaganeshkumar/experiment3-26002443](https://github.com/chitritaganeshkumar/experiment3-26002443)
 
 ## Ex 03 — Student CRUD web application
 
